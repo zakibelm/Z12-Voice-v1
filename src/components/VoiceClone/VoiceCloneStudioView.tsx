@@ -78,32 +78,32 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
   // Update sample test phrase whenever dialect changes
   useEffect(() => {
     if (selectedDialect.code === 'ar-MA') {
-      setTestText('مرحبا بيكم كاملين! دابا هادي صوتي المستنسخة بالذكاء الاصطناعي، كتتقن الدارجة المغربية بكل طلاقة وسلاسة ومزيانة بزاف.');
+      setTestText('مرحبا بيكم كاملين! هادا ملف صوتي تجريبي بصوت نموذجي، ماشي صوتي المستنسخ.');
       if (!voiceName) setVoiceName('صوت مغربي بالدارجة');
     } else if (selectedDialect.code === 'ar-SA') {
-      setTestText('يا هلا ومسهلا بكم! هذا صوتي المستنسخ بتقنية الذكاء الاصطناعي، متقن للهجة السعودية النجدية طال عمركم وأبشروا بالخير.');
+      setTestText('يا هلا ومسهلا بكم! هذا ملف صوتي تجريبي بصوت نموذجي، وليس صوتي المستنسخ.');
       if (!voiceName) setVoiceName('صوت سعودي فخم');
     } else if (selectedDialect.code === 'ar-DZ') {
-      setTestText('واش راكم خاوتنا؟ هادي صوتي مستنسخة بالذكاء الاصطناعي، بالدارجة الجزائرية الأصيلة وصحا بزاف.');
+      setTestText('واش راكم خاوتنا؟ هادا ملف صوتي تجريبي بصوت نموذجي، ماشي صوتي المستنسخ.');
       if (!voiceName) setVoiceName('صوت جزائري أصيل');
     } else if (selectedDialect.code === 'ar-TN') {
-      setTestText('شنوّا أحوالكم يا باهيين؟ هكّا يولي عندي صوت مستنسخ بالدارجة التونسية ومخدوم على كيف كيفكم.');
+      setTestText('شنوّا أحوالكم يا باهيين؟ هذا ملف صوتي تجريبي بصوت نموذجي، موش صوتي المستنسخ.');
       if (!voiceName) setVoiceName('صوت تونسي حيوي');
     } else if (selectedDialect.code === 'ar-EG') {
-      setTestText('أهلاً بيكم يا جماعة! ده صوتي المستنسخ بالذكاء الاصطناعي باللهجة المصرية، شغل عالي ومظبوط على الفرازة.');
+      setTestText('أهلاً بيكم يا جماعة! ده ملف صوتي تجريبي بصوت نموذجي، مش صوتي المستنسخ.');
       if (!voiceName) setVoiceName('صوت مصري قاهري');
     } else if (selectedDialect.code === 'ar-SY') {
-      setTestText('مية أهلاً وسهلاً فيكن، هاد الصوت مستنسخ بلهجة شامية حلوة ودافية وتكرم عينكن.');
+      setTestText('مية أهلاً وسهلاً فيكن، هاد ملف صوتي تجريبي بصوت نموذجي، مو صوتي المستنسخ.');
       if (!voiceName) setVoiceName('صوت شامي راقي');
     } else if (selectedDialect.code === 'ar-MSA') {
       setTestText('أَهْلاً بِكُمْ فِي زِدْ 12 فُويْس (Z12 Voice v0)، هَذَا هُوَ نَمُوذَجِي الصَّوْتِيُّ المُسْتَنْسَخُ بِالعَرَبِيَّةِ الفُصْحَى مَعَ التَّشْكِيلِ الكَامِلِ.');
       if (!voiceName) setVoiceName('صوت الفصحى المشكولة');
     } else if (selectedDialect.code.startsWith('fr')) {
-      setTestText('Bonjour ! Voici mon profil vocal cloné en haute fidélité par Z12 Voice v0. La texture et les intonations sont préservées.');
+      setTestText('Bonjour ! Voici un profil vocal simulé : une voix modèle réglée en hauteur et en débit, pas un clone de ma voix.');
       if (!voiceName) setVoiceName('Voix Studio Parisienne');
     } else {
-      setTestText('Hello! This is my AI neural cloned voice with custom acoustic resonance and authentic regional cadence.');
-      if (!voiceName) setVoiceName('Custom US Keynote Clone');
+      setTestText('Hello! This is a simulated voice profile: a template voice with pitch and rate tweaks, not a clone of my voice.');
+      if (!voiceName) setVoiceName('Custom US Keynote Profile');
     }
   }, [selectedDialect]);
 
@@ -203,7 +203,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
                      (inputMode === 'upload' && uploadedFile);
 
     if (!hasAudio && !recordedAudioBlob) {
-      setValidationError(language === 'ar' ? 'يرجى تسجيل صوتك أولاً أو رفع ملف صوتي للاستنسـاخ' : 'Veuillez enregistrer votre voix ou importer un fichier audio avant de lancer le clonage.');
+      setValidationError(language === 'ar' ? 'يرجى تسجيل صوتك أولاً أو رفع ملف صوتي لإنشاء الملف التجريبي' : 'Veuillez enregistrer votre voix ou importer un fichier audio avant de créer le profil.');
       return;
     }
 
@@ -221,7 +221,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          voiceName: voiceName || (selectedDialect.code === 'ar-MA' ? 'صوت الدارجة المستنسخ' : 'صوت سعودي مستنسخ'),
+          voiceName: voiceName || (selectedDialect.code === 'ar-MA' ? 'ملف الدارجة التجريبي' : 'ملف سعودي تجريبي'),
           dialectCode: selectedDialect.code,
           dialectLabel: selectedDialect.label,
           gender,
@@ -231,7 +231,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
       });
       const data = await res.json();
 
-      setAnalysisStep(language === 'ar' ? 'بناء النموذج العصبي الصوتي (Neural Voice Synthesis Model)...' : 'Génération du modèle neuronal de voix...');
+      setAnalysisStep(language === 'ar' ? 'ضبط الملف التجريبي (صوت نموذجي)...' : 'Réglage du profil simulé (voix modèle)...');
       await new Promise(r => setTimeout(r, 600));
 
       const newClonedVoice: ClonedVoice = {
@@ -250,7 +250,8 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
         accentStrength,
         sampleText: testText,
         createdAt: new Date().toISOString().split('T')[0],
-        isCustomClone: true
+        isCustomClone: true,
+        isSimulated: true
       };
 
       onAddClonedVoice(newClonedVoice);
@@ -282,12 +283,12 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
       dialect: clone.dialectLabel,
       dialectCode: clone.dialectCode,
       countryFlag: clone.countryFlag,
-      tag: 'Clone IA',
+      tag: 'Profil simulé',
       description: clone.toneQuality,
       defaultPitch: clone.gender === 'female' ? 1.08 : 0.94,
       defaultRate: 1.0,
       avatarColor: 'from-cyan-500 to-indigo-600',
-      accentBadge: `${clone.countryFlag} Clone`,
+      accentBadge: `${clone.countryFlag} Simulé`,
       sampleText: clone.sampleText || testText,
       isCloned: true,
       clonedVoiceData: clone,
@@ -319,16 +320,16 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-semibold">
               <Sparkles className="w-3.5 h-3.5 text-cyan-400 animate-spin" />
-              <span>Z12 NEURAL CLONE ENGINE v0</span>
+              <span>PROFILS VOCAUX SIMULÉS</span>
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-              <span>{language === 'ar' ? 'استوديو استنساخ الأصوات بالذكاء الاصطناعي' : 'Studio de Clonage Vocal Instantané'}</span>
+              <span>{language === 'ar' ? 'ملفات صوتية تجريبية (محاكاة)' : 'Profils vocaux simulés'}</span>
               <span className="text-xl">🧬</span>
             </h1>
             <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
               {language === 'ar'
-                ? 'استنسخ صوتك أو أي نبرة بدقة متناهية مع التقاط الفوارق الدقيقة للهجات العربية: السعودية (نجد والحجاز 🇸🇦)، الدارجة المغربية (🇲🇦)، المصرية (🇪🇬)، والجزائرية (🇩🇿)، التونسية (🇹🇳) والشامية (🇸🇾).'
-                : 'Clonez votre voix en quelques secondes. Modélisez les timbres, la résonance acoustique et les dialectes régionaux (🇸🇦 Saoudien, 🇲🇦 Darija Marocaine, 🇪🇬 Égyptien, etc.) pour une synthèse indiscernable du réel.'}
+                ? 'هذه الملفات لا تستنسخ صوتك: إنها تضبط صوتاً نموذجياً (الحدة والسرعة) حسب اللهجة. الاستنساخ الحقيقي خيار مدفوع، معطّل افتراضياً، ويتطلب موافقة مسجّلة من صاحب الصوت.'
+                : 'Ces profils ne clonent pas votre voix : ils règlent une voix modèle (hauteur, débit) par dialecte. Le clonage réel (Azure Custom Neural Voice) est une option premium, désactivée par défaut, qui exige le consentement enregistré de la personne.'}
             </p>
           </div>
 
@@ -523,7 +524,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                  {language === 'ar' ? 'اسم النموذج الصوتي المستنسخ' : 'Nom de la Voix Clonée'}
+                  {language === 'ar' ? 'اسم الملف الصوتي التجريبي' : 'Nom du profil simulé'}
                 </label>
                 <input
                   type="text"
@@ -620,7 +621,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  <span>{language === 'ar' ? 'استنساخ الصوت بالذكاء الاصطناعي الآن' : 'Générer le Clone Vocal IA'}</span>
+                  <span>{language === 'ar' ? 'إنشاء الملف التجريبي' : 'Créer le profil simulé'}</span>
                 </>
               )}
             </button>
@@ -634,7 +635,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-white flex items-center gap-2">
                 <Volume2 className="w-4 h-4 text-cyan-400" />
-                <span>{language === 'ar' ? 'اختبار الصوت المستنسخ فورا' : 'Banc de Test Audio Instantané'}</span>
+                <span>{language === 'ar' ? 'اختبار الملف الصوتي فوراً' : 'Banc de Test Audio Instantané'}</span>
               </h2>
               <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/60">
                 LIVE AUDITION
@@ -675,7 +676,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
                 ) : (
                   <>
                     <Play className="w-3.5 h-3.5 fill-current" />
-                    <span>Écouter le clone en direct</span>
+                    <span>Écouter le profil</span>
                   </>
                 )}
               </button>
@@ -703,7 +704,7 @@ export const VoiceCloneStudioView: React.FC<VoiceCloneStudioViewProps> = ({
                 <span className="text-xl">🎙️</span>
                 <div>
                   <h3 className="text-sm font-bold text-white">
-                    {language === 'ar' ? 'مكتبة الأصوات المستنسخة' : 'Mes Voix Clonées'}
+                    {language === 'ar' ? 'ملفاتي الصوتية التجريبية' : 'Mes profils simulés'}
                   </h3>
                   <p className="text-[11px] text-slate-400">
                     {clonedVoices.length} {language === 'ar' ? 'أصوات جاهزة للاستخدام' : 'profils vocaux disponibles'}
