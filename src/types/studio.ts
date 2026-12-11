@@ -19,6 +19,8 @@ export interface ClonedVoice {
   sampleText: string;
   createdAt: string;
   isCustomClone: boolean;
+  /** Always true for studio profiles: a template voice with pitch/rate tweaks, not a real clone. */
+  isSimulated?: boolean;
 }
 
 export interface VoicePersona {

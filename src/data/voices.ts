@@ -1,4 +1,4 @@
-import { VoicePersona, DialectOption, TonePreset, ClonedVoice } from '../types/studio';
+import type { VoicePersona, DialectOption, TonePreset, ClonedVoice } from '../types/studio';
 
 export const DIALECTS: DialectOption[] = [
   {
@@ -139,7 +139,7 @@ export const DIALECT_EXPRESSIONS: Record<string, { label: string; insert: string
 export const INITIAL_CLONED_VOICES: ClonedVoice[] = [
   {
     id: 'clone-saud-khaliji',
-    name: 'Saud Al-Najdi (Clone IA)',
+    name: 'Saud Al-Najdi (profil simulé)',
     sourceType: 'upload',
     sampleDuration: 24,
     dialectCode: 'ar-SA',
@@ -150,13 +150,14 @@ export const INITIAL_CLONED_VOICES: ClonedVoice[] = [
     f0FundamentalPitch: 108,
     resonance: 92,
     accentStrength: 95,
-    sampleText: 'طال عمرك، هذا النموذج الصوتي مستنسخ من جلسة تسجيل في الرياض بدقة 24-بت.',
+    sampleText: 'طال عمرك، هذا ملف صوتي تجريبي بصوت نموذجي، وليس صوتاً مستنسخاً.',
     createdAt: '2026-09-15',
-    isCustomClone: false
+    isCustomClone: false,
+    isSimulated: true
   },
   {
     id: 'clone-fatima-darija',
-    name: 'Fatima El-Fassi (Clone Darija)',
+    name: 'Fatima El-Fassi (profil simulé, darija)',
     sourceType: 'microphone',
     sampleDuration: 30,
     dialectCode: 'ar-MA',
@@ -167,9 +168,10 @@ export const INITIAL_CLONED_VOICES: ClonedVoice[] = [
     f0FundamentalPitch: 220,
     resonance: 88,
     accentStrength: 98,
-    sampleText: 'دابا هاد الصوت مستنسخ بالذكاء الاصطناعي، كيتقن الدارجة المغربية بكل دقة وسلاسة.',
+    sampleText: 'دابا هادا غير ملف صوتي تجريبي بصوت نموذجي، ماشي صوت مستنسخ.',
     createdAt: '2026-09-18',
-    isCustomClone: false
+    isCustomClone: false,
+    isSimulated: true
   }
 ];
 

@@ -18,7 +18,7 @@ Suite professionnelle de production vocale et audio IA : Text-to-Speech multilin
   - Algérie & Tunisie (الدراجة المغاربية)
   - Levant (الشامية) & Arabe Classique avec Tashkeel complet
   - Français et Anglais Broadcast
-- **Clonage Vocal Instantané** : Profilage acoustique, empreinte neurale et enregistrement microphone.
+- **Profils vocaux simulés** : une voix modèle réglée en hauteur et en débit par dialecte. Ce n'est pas du clonage : le clonage réel (Azure Custom Neural Voice) est une option premium désactivée par défaut, avec consentement enregistré obligatoire. Voir `docs/VOICE_PROFILES.md`.
 - **Podcast Studio Multi-Speakers** : Génération de dialogues avec alternance d'intervenants et gestion des transitions.
 - **Audiobook Studio & Master Mixer** : Découpage par chapitres, sous-titres `.srt`, égaliseur basse/aigu (EQ) et export `.wav` HD.
 

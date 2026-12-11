@@ -43,11 +43,11 @@ export const Navbar: React.FC<NavbarProps> = ({
     },
     {
       id: 'voice-clone' as StudioTab,
-      labelFr: 'Clonage Vocal',
-      labelEn: 'Voice Cloning',
-      labelAr: 'استنساخ الأصوات',
+      labelFr: 'Profils vocaux',
+      labelEn: 'Voice Profiles',
+      labelAr: 'الملفات الصوتية',
       icon: Dna,
-      badge: 'Instant Clone'
+      badge: 'Simulé'
     },
     {
       id: 'podcast' as StudioTab,

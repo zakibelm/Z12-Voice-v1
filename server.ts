@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Modality } from '@google/genai';
+import { createVoiceRouter } from './backend/voice/routes.ts';
 
 dotenv.config();
 
@@ -14,6 +15,9 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '25mb' }));
+
+// Voice profiles v1.4: Azure template voices, consent-gated cloning (off by default).
+app.use('/api/voice', createVoiceRouter());
 
 // Helper: Convert raw 16-bit PCM buffer to standard RIFF/WAVE file buffer
 function pcmToWav(pcmBuffer: Buffer, sampleRate: number = 24000, numChannels: number = 1, bitsPerSample: number = 16): Buffer {
@@ -317,21 +321,14 @@ Output JSON:
     });
 
     const parsed = JSON.parse(response.text || '{}');
-    res.json({ success: true, data: parsed });
+    // Not a clone: Gemini only writes a descriptive profile; playback uses a template voice.
+    res.json({ success: true, simulated: true, data: parsed });
   } catch (error: any) {
     console.error('Error analyzing voice clone:', error);
-    res.status(500).json({ 
-      success: true, 
-      data: {
-        voiceId: `clone-${Date.now()}`,
-        name: req.body?.voiceName || "Voix Clonée",
-        f0FundamentalPitch: req.body?.gender === 'female' ? 210 : 120,
-        resonance: 90,
-        accentStrength: 92,
-        timbreDescription: "Profil acoustique neural haute fidélité",
-        recommendedSettings: { pitch: 1.0, rate: 1.0, reverb: 0.05 },
-        directorNotes: "Empreinte spectrale calibrée avec succès."
-      }
+    res.status(502).json({
+      success: false,
+      simulated: true,
+      error: 'Analyse du profil vocal simulé indisponible.'
     });
   }
 });
